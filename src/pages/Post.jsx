@@ -28,7 +28,7 @@ function getSpotifyEmbedUrl(link) {
   }
 }
 
-// for ensuring links can show up correctly as an embed
+// for matching the user-inputted url to the backend-accepted url
 const SPOTIFY_TRACK_PATTERN =
   /^https:\/\/open\.spotify\.com\/(?:intl-[a-zA-Z-]+\/)?track\/[a-zA-Z0-9]{22}\/?(?:\?[^#\s]*)?$/;
 
@@ -250,18 +250,7 @@ function Post() {
         throw new Error(result.message || "Could not update post.");
       }
 
-      // Preserve comments that may have been added while saving.
-      setSong((current) => ({
-        ...current,
-        song_name: result.song_name,
-        song_artist: result.song_artist,
-        song_description: result.song_description,
-        spotify_url: result.spotify_url,
-        post: {
-          ...current.post,
-          text: result.post?.text
-        }
-      }));
+      setSong(result);
 
       setEditing(false);
       setNotice("Post updated!");
@@ -277,27 +266,26 @@ function Post() {
     setReplyError("");
     setNotice("");
 
-    if (!replyText.trim()) {
+    const username = replyUsername.trim();
+    const text = replyText.trim();
+
+    if (!text) {
       setReplyError("Enter a comment.");
       return;
     }
 
-    const username = replyUsername.trim();
-
-    if (
-      username &&
-      !/^@?[a-zA-Z0-9_]{1,30}$/.test(username)
-    ) {
+    if (username && !/^@?[a-zA-Z0-9_]{1,30}$/.test(username)) {
       setReplyError(
         "Username must contain 1–30 letters, numbers, or underscores, with an optional @."
       );
       return;
     }
 
-    if (replyText.trim().length > 1500) {
+    if (text.length > 1500) {
       setReplyError("Your reply must be 1500 characters or fewer.");
       return;
     }
+
     setReplying(true);
 
     try {
@@ -308,10 +296,7 @@ function Post() {
           headers: {
             "Content-Type": "application/json"
           },
-          body: JSON.stringify({
-            username: replyUsername.trim(),
-            text: replyText.trim()
-          })
+          body: JSON.stringify({ username, text })
         }
       );
 
@@ -434,8 +419,6 @@ function Post() {
 
                 {editing && (
                   <form className="edit-post-form" onSubmit={handleEdit}>
-                    <p>Use the admin token entered above to save changes.</p>
-
                     <label htmlFor="edit-title">Track title</label>
                     <input
                       id="edit-title"
@@ -539,10 +522,10 @@ function Post() {
               {comments.length === 0 ? (
                 <p>No comments.</p>
               ) : (
-                comments.map((comment, index) => (
+                comments.map((comment) => (
                   <article
                     className="comment"
-                    key={comment._id || index}>
+                    key={comment._id}>
                     <header>
                       {comment.user_picture && (
                         <img
@@ -574,8 +557,7 @@ function Post() {
 
               <article>
                 <img
-                  src={`${API_LINK
-                    }/images/acid-jerk.svg`}
+                  src={`${API_LINK}/images/acid-jerk.svg`}
                   alt="Acid Jerk profile picture" />
                 <div>
                   <h3>@acid_jerk</h3>
@@ -586,8 +568,7 @@ function Post() {
 
               <article>
                 <img
-                  src={`${API_LINK
-                    }/images/shoegazer-99.svg`}
+                  src={`${API_LINK}/images/shoegazer-99.svg`}
                   alt="Shoegazer 99 profile picture" />
                 <div>
                   <h3>@shoegazer_99</h3>
