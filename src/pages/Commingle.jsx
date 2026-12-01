@@ -1,4 +1,4 @@
-import SongPost from "../components/SongPost";
+import ComminglePost from "../components/ComminglePost";
 import "../styles/commingle.css";
 
 const API_LINK = "https://musicmultiversebackend.onrender.com";
@@ -17,50 +17,9 @@ function Commingle() {
 
         <section className="commingle-layout">
           <div className="feed-column">
-            <section className="create-post">
-              <img
-                src={`${API_LINK
-                  }/images/current-user.svg`}
-                alt="Your profile picture" />
-
-              <div className="post-fields">
-                <div className="static-field">
-                  What are you listening to right now?
-                </div>
-
-                <div className="post-tools">
-                  <button className="add-track" type="button">
-                    ♫ Add Track Link
-                  </button>
-                  <button className="add-artwork" type="button">
-                    ▧ Artwork
-                  </button>
-                  <button className="post-button" type="button">
-                    Post to Feed
-                  </button>
-                </div>
-              </div>
-            </section>
-
             <div id="feed-posts">
-              <SongPost />
+              <ComminglePost />
             </div>
-
-            <section className="live-room">
-              <h2>Join Commingle Live</h2>
-              <p>
-                Drop into a live listening room with the community and react
-                in real time.
-              </p>
-
-              <div className="live-session">
-                <div>
-                  <h3>Ambient Techno Session</h3>
-                  <p>Starts in 15 minutes</p>
-                </div>
-                <a href="#">▷ Join Live</a>
-              </div>
-            </section>
           </div>
 
           <aside className="sidebar">

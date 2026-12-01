@@ -340,8 +340,32 @@
     color: var(--accent-color);
 }
 
-.page-browse .radar-column {
-    width: 380px;
+.radar-column {
+  min-width: 0;
+}
+
+.radar-song {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-background);
+}
+
+.radar-song h3 {
+  margin-top: 0;
+  color: var(--primary-text);
+}
+
+.radar-description {
+  color: var(--secondary-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.radar-song iframe {
+  display: block;
+  width: 100%;
 }
 
 .page-browse .radar-list {

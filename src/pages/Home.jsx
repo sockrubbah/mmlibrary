@@ -1,4 +1,3 @@
-import song from "../components/fillerSong";
 import { Link } from "react-router-dom";
 import SongPost from "../components/SongPost";
 import "../styles/home.css";
@@ -6,6 +5,15 @@ import { useEffect, useState } from "react";
 import Display from "../components/Display";
 
 const API_LINK = "https://musicmultiversebackend.onrender.com";
+
+const homeGenres = [
+  { name: "Lo-fi", icon: "headphones.svg", curator: "@chillbeats" },
+  { name: "Indie Rock", icon: "violin.svg", curator: "@indiemusic" },
+  { name: "Jazz", icon: "microphone.svg", curator: "@jazzmaster" },
+  { name: "Electronic", icon: "electronic.svg", curator: "@technozone" },
+  { name: "Hip Hop", icon: "speaker.svg", curator: "@hiphopcentral" },
+  { name: "Classical", icon: "classical.svg", curator: "@classical" }
+];
 
 function Home() {
   const [songs, setSongs] = useState([]);
@@ -88,65 +96,21 @@ function Home() {
         </section>
 
         <section className="genre-content">
-          <div className="genre-box">
-            <img
-              className="genre-icon"
-              src={`${API_LINK
-                }/images/headphones.svg`}
-              alt="Headphones icon" />
-            <h3>Lo-fi</h3>
-            <p className="genre-desc">Shared by @chillbeats</p>
-          </div>
-
-          <div className="genre-box">
-            <img
-              className="genre-icon"
-              src={`${API_LINK
-                }/images/violin.svg`}
-              alt="Violin icon" />
-            <h3>Indie Rock</h3>
-            <p className="genre-desc">Shared by @indiemusic</p>
-          </div>
-
-          <div className="genre-box">
-            <img
-              className="genre-icon"
-              src={`${API_LINK
-                }/images/microphone.svg`}
-              alt="Microphone icon" />
-            <h3>Jazz</h3>
-            <p className="genre-desc">Shared by @jazzmaster</p>
-          </div>
-
-          <div className="genre-box">
-            <img
-              className="genre-icon"
-              src={`${API_LINK
-                }/images/electronic.svg`}
-              alt="Electronic music icon" />
-            <h3>Electronic</h3>
-            <p className="genre-desc">Shared by @technozone</p>
-          </div>
-
-          <div className="genre-box">
-            <img
-              className="genre-icon"
-              src={`${API_LINK
-                }/images/speaker.svg`}
-              alt="Speaker icon" />
-            <h3>Hip Hop</h3>
-            <p className="genre-desc">Shared by @hiphopcentral</p>
-          </div>
-
-          <div className="genre-box">
-            <img
-              className="genre-icon"
-              src={`${API_LINK
-                }/images/classical.svg`}
-              alt="Classical music icon" />
-            <h3>Classical</h3>
-            <p className="genre-desc">Shared by @classical</p>
-          </div>
+          {homeGenres.map((genre) => (
+            <div className="genre-box" key={genre.name}>
+              <Link
+                className="genre-icon-button"
+                to={`/browse?genre=${encodeURIComponent(genre.name)}`}
+                aria-label={`Browse ${genre.name} songs`}>
+                <img
+                  className="genre-icon"
+                  src={`${API_LINK}/images/${genre.icon}`}
+                  alt=""/>
+              </Link>
+              <h3>{genre.name}</h3>
+              <p className="genre-desc">Shared by {genre.curator}</p>
+            </div>
+          ))}
         </section>
 
         <section className="section-header">
@@ -182,12 +146,13 @@ function Home() {
             <div id="commingle-song-group">
               <img
                 id="live-image"
-                src={`${API_LINK
-                  }/images/note.svg`}
-                alt={`${song.title} artwork`} />
+                src={`${API_LINK}/images/note.svg`}
+                alt="Music note"
+              />
+
               <div id="commingle-live-info">
-                <h3>{song.title}</h3>
-                <p>{song.artist}</p>
+                <h3>{randomSotd?.song_name || "No featured track"}</h3>
+                <p>{randomSotd?.song_artist || ""}</p>
               </div>
             </div>
 

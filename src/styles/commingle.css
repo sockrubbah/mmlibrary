@@ -223,6 +223,28 @@
     gap: 10px;
 }
 
+.page-commingle .create-post .post-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.page-commingle .create-post .post-button {
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+  background: var(--accent-color);
+  color: var(--dark-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.page-commingle .create-post .post-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .page-commingle .post-header h2,
 .page-commingle .post-header p,
 .page-commingle .shared-track h3,
@@ -443,6 +465,50 @@
     color: var(--accent-color);
     font-size: 12px;
     font-weight: bold;
+}
+
+.create-post .post-fields {
+  width: 100%;
+  min-width: 0;
+}
+
+.create-post label {
+  display: block;
+  margin: 0.75rem 0 0.4rem;
+}
+
+.create-post .static-field {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--soft-surface);
+  color: var(--primary-text);
+  font: inherit;
+}
+
+.create-post textarea {
+  resize: vertical;
+}
+
+.commingle-post {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-background);
+}
+
+.commingle-post time {
+  color: var(--secondary-text);
+  font-size: 0.85rem;
+}
+
+.commingle-post-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 1000px) {

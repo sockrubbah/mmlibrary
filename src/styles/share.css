@@ -366,6 +366,35 @@
     border-radius: 12px;
 }
 
+.record-form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.record-form label {
+  display: block;
+  margin: 1rem 0 0.5rem;
+}
+
+.record-form .static-field {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  color: inherit;
+  font: inherit;
+}
+
+.record-form textarea {
+  resize: vertical;
+}
+
+.genre-options button[aria-pressed="true"] {
+  background: var(--accent-color);
+  color: var(--dark-text);
+}
+
 @media (max-width: 1000px) {
     .page-share .site-header {
         flex-wrap: wrap;
